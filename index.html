@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS Quizzes ✿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#home" class="logo">
+      <span class="prompt">~/cs</span><span class="dollar"> $</span>
+      <span class="cmd">./quizzes</span><span class="cursor">▍</span>
+    </a>
+    <div class="top-actions">
+      <button id="userBtn" class="user-btn"></button>
+      <button id="langBtn" class="icon-btn lang-btn">中</button>
+      <button id="dataBtn" class="icon-btn">⇅</button>
+      <button id="themeBtn" class="icon-btn">☾</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="foot">
+    <span>made with &lt;3, matcha &amp; caffeine</span>
+    <span class="muted" id="footNote"></span>
+  </footer>
+
+  <div id="modal" class="modal hidden"></div>
+  <div id="toast" class="toast"></div>
+
+  <!-- ====== SUBJECT DATA ======
+       To add a subject: copy data/_template.js to a new file,
+       fill in the cards, then add one <script> line here (before js/app.js). -->
+  <script src="data/algo.js"></script>
+  <script src="data/digital.js"></script>
+  <script src="data/cpp.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

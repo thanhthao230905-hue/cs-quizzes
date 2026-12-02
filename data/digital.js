@@ -1,0 +1,117 @@
+// Digital Electronics — 数字电子技术（数电）
+(() => {
+  const NUM = { en: "Number systems", zh: "数制" };
+  const GATE = { en: "Logic gates", zh: "逻辑门" };
+  const BOOL = { en: "Boolean algebra", zh: "逻辑代数" };
+  const CODE = { en: "Codes", zh: "编码" };
+  const COMB = { en: "Combinational logic", zh: "组合逻辑" };
+  const SEQ = { en: "Sequential logic", zh: "时序逻辑" };
+  const FF = { en: "Flip-flops", zh: "触发器" };
+  const KMAP = { en: "Karnaugh maps", zh: "卡诺图" };
+  const CNT = { en: "Counters", zh: "计数器" };
+  const HAZ = { en: "Hazards", zh: "竞争冒险" };
+
+  (window.SUBJECTS = window.SUBJECTS || []).push({
+    id: "digital",
+    name: { en: "Digital Electronics", zh: "数字电子技术（数电）" },
+    emoji: "🔌",
+    color: "#8be9fd",
+    file: "logic.v",
+    desc: { en: "Number systems, Boolean algebra, logic gates, K-maps, flip-flops, counters…", zh: "数制、逻辑代数、逻辑门、卡诺图、触发器、计数器……" },
+    cards: [
+      // ---------- Lv.1 ----------
+      { id: "dig-01", level: 1, topic: NUM,
+        q: { en: "What is the binary number `1011₂` in decimal?", zh: "二进制数 `1011₂` 等于十进制的多少？" },
+        options: ["9", "11", "13", "10"], answer: 1,
+        explain: "1·2³ + 0·2² + 1·2¹ + 1·2⁰ = 8 + 0 + 2 + 1 = 11" },
+      { id: "dig-02", level: 1, topic: NUM,
+        q: { en: "What is decimal 13 in binary?", zh: "十进制数 13 的二进制表示是？" },
+        options: ["1101", "1011", "1110", "1001"], answer: 0,
+        explain: { en: "13 = 8 + 4 + 1 = 2³ + 2² + 2⁰ → 1101. Alternatively: divide by 2 repeatedly and read the remainders bottom-up.",
+                   zh: "13 = 8 + 4 + 1 = 2³ + 2² + 2⁰ → 1101。也可以用“除 2 取余，逆序排列”。" } },
+      { id: "dig-03", level: 1, topic: NUM,
+        q: { en: "What is hexadecimal `0x2F` in decimal?", zh: "十六进制数 `0x2F` 等于十进制的多少？" },
+        options: ["47", "45", "32", "63"], answer: 0,
+        explain: { en: "2·16 + F(=15) = 32 + 15 = 47. Each hex digit maps to exactly 4 bits: 2F = 0010 1111.",
+                   zh: "2·16 + F(=15) = 32 + 15 = 47。每位十六进制正好对应 4 位二进制：2F = 0010 1111。" } },
+      { id: "dig-04", level: 1, topic: GATE,
+        q: { en: "When does an AND gate output 1?", zh: "与门（AND）什么时候输出 1？" },
+        options: { en: ["When all inputs are 1", "When at least one input is 1", "When the inputs differ", "When all inputs are 0"],
+                   zh: ["所有输入都为 1", "至少一个输入为 1", "输入互不相同", "所有输入都为 0"] }, answer: 0,
+        explain: { en: "AND: Y = A·B, outputs 1 only when every input is 1. OR: at least one input is 1. Mnemonic: AND = \"need them all\", OR = \"one is enough\".",
+                   zh: "与门：Y = A·B，只有全部输入为 1 才输出 1。或门：至少一个为 1 即可。口诀：与门“全 1 出 1”，或门“有 1 出 1”。" } },
+      { id: "dig-05", level: 1, topic: GATE,
+        q: { en: "When does XOR, A ⊕ B, output 1?", zh: "异或门 A ⊕ B 什么时候输出 1？" },
+        options: { en: ["When A and B differ", "When A and B are equal", "When A = B = 1", "When A = B = 0"],
+                   zh: ["A 与 B 不同", "A 与 B 相同", "A = B = 1", "A = B = 0"] }, answer: 0,
+        explain: { en: "A ⊕ B = A'B + AB' → 1 when the inputs differ. XNOR is the opposite: 1 when they're equal. XOR is used in adders and parity checks.",
+                   zh: "A ⊕ B = A'B + AB' → 输入不同时为 1（“相异出 1”）。同或门相反：相同时为 1。异或常用于加法器和奇偶校验。" } },
+
+      // ---------- Lv.2 ----------
+      { id: "dig-06", level: 2, topic: BOOL,
+        q: { en: "By De Morgan's theorem, (A + B)' equals?", zh: "根据摩根定理，(A + B)' 等于？" },
+        options: ["A'·B'", "A' + B'", "A·B", "A + B"], answer: 0,
+        explain: { en: "Rule: \"negate the whole → negate each variable and swap the operator\": (A+B)' = A'·B' and (A·B)' = A' + B'.",
+                   zh: "规则：“整体取反 → 每个变量取反，并且与、或互换”：(A+B)' = A'·B'，(A·B)' = A' + B'。" } },
+      { id: "dig-07", level: 2, topic: BOOL,
+        q: { en: "Simplify: A + AB", zh: "化简：A + AB" },
+        options: ["A", "B", "AB", "A + B"], answer: 0,
+        explain: { en: "Absorption law: A + AB = A(1 + B) = A·1 = A.", zh: "吸收律：A + AB = A(1 + B) = A·1 = A。" } },
+      { id: "dig-08", level: 2, topic: BOOL,
+        q: { en: "Simplify: A + A'B", zh: "化简：A + A'B" },
+        options: ["A + B", "A", "B", "AB"], answer: 0,
+        explain: { en: "A + A'B = (A + A')(A + B) = 1·(A + B) = A + B (distributing + over ·).",
+                   zh: "A + A'B = (A + A')(A + B) = 1·(A + B) = A + B（利用“或对与”的分配律）。" } },
+      { id: "dig-09", level: 2, topic: CODE,
+        q: { en: "What is decimal 59 in 8421 BCD?", zh: "十进制数 59 的 8421 BCD 码是？" },
+        options: ["0101 1001", "0011 1011", "0101 1000", "0110 1001"], answer: 0,
+        explain: { en: "BCD encodes EACH decimal digit with 4 bits: 5 → 0101, 9 → 1001. Note: this differs from plain binary 59 = 111011 (0011 1011).",
+                   zh: "BCD 码把每一位十进制数字各用 4 位表示：5 → 0101，9 → 1001。注意：不同于 59 的纯二进制 111011（0011 1011）。" } },
+      { id: "dig-10", level: 2, topic: CODE,
+        q: { en: "What is −5 in 8-bit two's complement?", zh: "−5 的 8 位补码是？" },
+        options: ["1111 1011", "1000 0101", "1111 1010", "0000 0101"], answer: 0,
+        explain: { en: "+5 = 0000 0101 → invert bits (ones' complement) = 1111 1010 → add 1 = 1111 1011. 1000 0101 is sign-magnitude, 1111 1010 is ones' complement.",
+                   zh: "+5 = 0000 0101 → 按位取反（反码）= 1111 1010 → 加 1 = 1111 1011。1000 0101 是原码，1111 1010 是反码。" } },
+      { id: "dig-11", level: 2, topic: COMB,
+        q: { en: "A 3-to-8 decoder (e.g. 74LS138) has 3 address inputs. How many outputs does it have?", zh: "3线-8线译码器（如 74LS138）有 3 个地址输入，有多少个输出？" },
+        options: ["8", "3", "6", "9"], answer: 0,
+        explain: { en: "n inputs → 2ⁿ outputs, so 3 → 2³ = 8. On the 74LS138 only one output is active at a time, and it is active-LOW.",
+                   zh: "n 个输入 → 2ⁿ 个输出，3 → 2³ = 8。74LS138 每次只有一个输出有效，且为低电平有效。" } },
+      { id: "dig-12", level: 2, topic: SEQ,
+        q: { en: "What is the key difference between combinational and sequential logic?", zh: "组合逻辑电路与时序逻辑电路的本质区别是？" },
+        options: { en: ["Sequential logic has memory; its output also depends on the previous state", "Combinational logic always needs a clock", "Sequential logic only uses AND gates", "There is no difference"],
+                   zh: ["时序电路有存储元件，输出还取决于之前的状态", "组合电路总是需要时钟", "时序电路只用与门", "没有区别"] }, answer: 0,
+        explain: { en: "Combinational: output depends only on current inputs (e.g. adders, MUX, decoders). Sequential: contains flip-flops that store state (e.g. counters, registers).",
+                   zh: "组合逻辑：输出只取决于当前输入（如加法器、数据选择器、译码器）。时序逻辑：含触发器存储状态（如计数器、寄存器）。" } },
+
+      // ---------- Lv.3 ----------
+      { id: "dig-13", level: 3, topic: FF,
+        q: { en: "A JK flip-flop has J = K = 1. What happens to Q on the active clock edge?", zh: "JK 触发器 J = K = 1 时，在有效时钟沿到来后 Q 如何变化？" },
+        options: { en: ["It toggles", "Q = 0", "Q = 1", "It holds"], zh: ["翻转", "Q = 0", "Q = 1", "保持"] }, answer: 0,
+        explain: { en: "Characteristic equation: Q* = JQ' + K'Q. With J = K = 1: Q* = Q' → toggle. J=K=0: hold; J=1,K=0: set; J=0,K=1: reset.",
+                   zh: "特性方程：Q* = JQ' + K'Q。J = K = 1 时 Q* = Q' → 翻转。J=K=0：保持；J=1,K=0：置 1；J=0,K=1：置 0。" } },
+      { id: "dig-14", level: 3, topic: FF,
+        q: { en: "For an SR latch built from NOR gates, which input combination is FORBIDDEN?", zh: "由或非门构成的 SR 锁存器，哪种输入组合是禁止的？" },
+        options: ["S = 1, R = 1", "S = 0, R = 0", "S = 1, R = 0", "S = 0, R = 1"], answer: 0,
+        explain: { en: "S = R = 1 forces Q = Q' = 0 (no longer complementary), and when both return to 0 the state is undefined. Constraint: SR = 0.",
+                   zh: "S = R = 1 使 Q = Q' = 0（不再互补），且两者同时回到 0 后状态不确定。约束条件：SR = 0。" } },
+      { id: "dig-15", level: 3, topic: KMAP,
+        q: { en: "Simplify F(A, B, C) = Σm(0, 1, 2, 3), with A as the MSB.", zh: "化简 F(A, B, C) = Σm(0, 1, 2, 3)，A 为最高位。" },
+        options: ["A'", "B'", "A'B'", "C"], answer: 0,
+        explain: { en: "m0..m3 = 000, 001, 010, 011 → all have A = 0 while B, C take every value. Grouping these 4 cells on the K-map gives F = A'.",
+                   zh: "m0..m3 = 000、001、010、011 → A 都为 0，B、C 取遍所有值。在卡诺图上圈这 4 格 → F = A'。" } },
+      { id: "dig-16", level: 3, topic: CNT,
+        q: { en: "What is the MINIMUM number of flip-flops for a mod-10 (decade) counter?", zh: "设计十进制（模 10）计数器至少需要几个触发器？" },
+        options: ["4", "3", "5", "10"], answer: 0,
+        explain: { en: "Need 2ⁿ ≥ 10 → n = 4 (since 2³ = 8 < 10 ≤ 16 = 2⁴). Examples: 74LS160 / 74LS290.",
+                   zh: "需要 2ⁿ ≥ 10 → n = 4（2³ = 8 < 10 ≤ 16 = 2⁴）。例如 74LS160 / 74LS290。" } },
+      { id: "dig-17", level: 3, topic: HAZ,
+        q: { en: "For Y = AB + A'C, when B = C = 1 we get Y = A + A', which may glitch. How do you fix it logically?",
+             zh: "对 Y = AB + A'C，当 B = C = 1 时 Y = A + A'，可能产生毛刺。如何从逻辑上消除？" },
+        options: { en: ["Add the redundant term BC", "Remove the term AB", "Replace it with an XOR gate", "Raise the supply voltage"],
+                   zh: ["增加冗余项 BC", "去掉 AB 项", "换成异或门", "提高电源电压"] }, answer: 0,
+        explain: { en: "Y = AB + A'C + BC (consensus theorem) — logically the same, but when B = C = 1 the BC term holds Y = 1 steadily. Other fixes: a filter capacitor, or a strobe pulse.",
+                   zh: "Y = AB + A'C + BC（冗余定理）——逻辑值不变，但 B = C = 1 时 BC 项使 Y 稳定为 1。其他方法：接滤波电容，或引入选通脉冲。" } },
+    ],
+  });
+})();
